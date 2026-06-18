@@ -1,0 +1,110 @@
+<!-- css topic page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS - Birat Pokhrel ePortfolio</title>
+    <!-- same cdn links as index.html -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body data-page="css.html">
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html#home">
+            <span class="brand-icon">&lt;/&gt;</span> Birat.dev
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse" id="navLinks">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<header class="topic-hero topic-hero-split">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7"><p class="topic-kicker">Styling and Layout</p><h1>CSS</h1>
+                <p>CSS changes how HTML looks. It controls colours, fonts, spacing, borders, layout,
+                     and responsive behaviour for different screen sizes.</p></div>
+            <div class="col-lg-5"><div class="style-visual">
+                <div class="style-card-demo"><span>CSS</span><strong>Styled Card</strong>
+                    <p>padding, border, colour</p></div></div></div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="section-pad">
+        <div class="container"><div class="row g-4">
+            <div class="col-lg-6"><div class="demo-box h-100"><h3 class="topic-card-title">Selectors</h3>
+                <!-- which rule wins when they clash -->
+                <p>Selectors are used to target elements. A good stylesheet uses clear selectors and avoids unnecessary repetition.</p><div class="code-box"><pre>h1 { color: #3b6ea8; }
+.card { padding: 20px; }
+#mainNav { background: white; }
+button:hover { background: navy; }</pre></div></div></div>
+            <div class="col-lg-6"><div class="demo-box h-100"><h3 class="topic-card-title">Box Model</h3>
+                <!-- box model diagram -->
+                <p>Every element is a box. Understanding content, padding, border, and margin helps fix messy layouts.</p><div class="box-model"><div class="bm-margin"><span class="bm-lbl">margin</span><div class="bm-border"><span class="bm-lbl">border</span><div class="bm-padding"><span class="bm-lbl">padding</span><div class="bm-content">content</div></div></div></div></div></div></div>
+            <div class="col-lg-6"><div class="demo-box h-100"><h3 class="topic-card-title">Colour System</h3>
+                <!-- colors come from variables in style.css -->
+                <p>A small colour palette keeps the site clean. Too many colours can make the UI look crowded.</p><div class="swatch-grid large-swatches"><div class="swatch-item" style="background:#d85f45"><span>Coral</span></div><div class="swatch-item" style="background:#43a267"><span>Green</span></div><div class="swatch-item" style="background:#3278c7"><span>Blue</span></div><div class="swatch-item" style="background:#e3a72f"><span>Yellow</span></div><div class="swatch-item" style="background:#7d5bd6"><span>Purple</span></div></div></div></div>
+            <div class="col-lg-6"><div class="demo-box h-100"><h3 class="topic-card-title">Flexbox Interaction</h3>
+                <!-- button click changes flexbox align -->
+                <p>Flexbox makes it easier to align elements in a row or column.</p><div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-sm btn-outline-primary" onclick="setFlex('flex-start')">Start</button><button class="btn btn-sm btn-outline-primary" onclick="setFlex('center')">Center</button><button class="btn btn-sm btn-outline-primary" onclick="setFlex('space-between')">Space Between</button></div><div class="flex-live-demo" id="flexDemo"><div class="flex-box">1</div><div class="flex-box">2</div><div class="flex-box">3</div></div><p class="small text-muted mt-2 mb-0">Current value: <span id="flexLabel">flex-start</span></p></div></div>
+        </div></div>
+    </section>
+
+    <section class="section-pad bg-alt"><div class="container"><h2 class="sec-title text-center">Responsive Design</h2><p class="sec-sub text-center">A responsive website adapts to mobile, tablet, and desktop screens.</p>
+        <!-- just for show, media query below -->
+        <div class="device-row"><div class="device phone"><span>Mobile</span></div><div class="device tablet"><span>Tablet</span></div><div class="device desktop"><span>Desktop</span></div></div><div class="code-box mt-4"><pre>@media (max-width: 768px) {
+  .section-pad { padding: 48px 0; }
+  .hero-name { font-size: 2.1rem; }
+}</pre></div></div></section>
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4 mb-3">
+            <div class="col-md-5">
+                <h6 class="text-white fw-bold mb-2"><span class="brand-icon">&lt;/&gt;</span> Birat.dev</h6>
+                <p class="footer-muted small">First year of Computer System Engineering student learning web development.</p>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-white fw-bold mb-2">Main</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html#home">Introduction</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-bold mb-2">Learning Pages</h6>
+                <ul class="list-unstyled footer-links footer-topic-grid">
+                    <li><a href="fullstack.html">Full Stack</a></li>
+                    <li><a href="html.html">HTML</a></li>
+                    <li><a href="css.html">CSS</a></li>
+                    <li><a href="bootstrap.html">Bootstrap</a></li>
+                    <li><a href="javascript.html">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr style="border-color:rgba(255,255,255,0.1);">
+        <p class="text-center footer-muted small mb-0">&copy; 2026 Birat Pokhrel - ePortfolio for Computer System Engineering</p>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
